@@ -308,7 +308,7 @@
     },
     "RelationshipSelect": {
       "title": "RelationshipSelect",
-      "description": "Options come from `optionsUrl` (`?search`, `?value`, `?depends[...]`).",
+      "description": "Options come from `optionsUrl` (`?search`, `?value`, `?depends[...]`). The value is one key, or with `multiple` a list of keys: the records a many-to-many relationship links, saved by linking.",
       "type": "object",
       "required": [
         "key",
@@ -334,6 +334,9 @@
             "optionsUrl": {
               "type": "string",
               "pattern": "^/"
+            },
+            "multiple": {
+              "const": true
             }
           },
           "required": [
