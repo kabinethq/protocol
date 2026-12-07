@@ -89,6 +89,9 @@
           "$ref": "#/$defs/RelationshipSelect"
         },
         {
+          "$ref": "#/$defs/MorphToSelect"
+        },
+        {
           "$ref": "#/$defs/Toggle"
         },
         {
@@ -423,6 +426,65 @@
           },
           "required": [
             "optionsUrl"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "MorphToSelect": {
+      "title": "MorphToSelect",
+      "description": "A record of one of several resources (a morph-to relationship): a type from `types`, then that type's record, whose options come from the type's `optionsUrl` as a RelationshipSelect's do. The value is `Morphed`, or null.",
+      "type": "object",
+      "required": [
+        "key",
+        "component",
+        "props"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/FieldKey"
+        },
+        "component": {
+          "const": "MorphToSelect"
+        },
+        "props": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/FormProps"
+            }
+          ],
+          "unevaluatedProperties": false,
+          "properties": {
+            "types": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "label",
+                  "optionsUrl"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "optionsUrl": {
+                    "type": "string",
+                    "pattern": "^/"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "types"
           ]
         }
       },

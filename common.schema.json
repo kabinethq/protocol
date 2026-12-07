@@ -59,9 +59,28 @@
         "type": "string"
       }
     },
+    "Morphed": {
+      "title": "Morphed",
+      "description": "A MorphToSelect's value: the record's type (a resource's name) and its key. Null when it names none.",
+      "type": "object",
+      "required": [
+        "type",
+        "key"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key": {
+          "$ref": "#/$defs/Key"
+        }
+      },
+      "additionalProperties": false
+    },
     "FieldValue": {
       "title": "FieldValue",
-      "description": "A record's value: a Scalar, a CheckboxList's ticked values, or a Repeater's Rows.",
+      "description": "A record's value: a Scalar, a CheckboxList's ticked values, a Repeater's Rows, or a MorphToSelect's type and key.",
       "anyOf": [
         {
           "$ref": "#/$defs/Scalar"
@@ -71,6 +90,9 @@
         },
         {
           "$ref": "#/$defs/Rows"
+        },
+        {
+          "$ref": "#/$defs/Morphed"
         }
       ]
     },
