@@ -42,7 +42,7 @@
     },
     "Rows": {
       "title": "Rows",
-      "description": "A Repeater's value: its rows in order, each a flat object of its fields' values. Empty when it has none, never null.",
+      "description": "A Repeater's or a Builder's value: its rows in order, each a flat object of its fields' values (a Builder's row also has its block's `type`). Empty when it has none, never null.",
       "type": "array",
       "items": {
         "type": "object",

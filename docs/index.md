@@ -36,8 +36,8 @@ resources and pages never touch the protocol directly.
   translated.
 - **Validation errors:** `422 { message, errors }`, exactly one message per field. A Repeater's row
   error is keyed `key.index.field` (`contacts.0.name`).
-- **Values are scalars, except a Repeater's:** a list of rows (`Rows`), each a flat object of its fields'
-  values, `[]` when empty, never `null`.
+- **Values are scalars, except a Repeater's or a Builder's:** a list of rows (`Rows`), each a flat object of its
+  fields' values, `[]` when empty, never `null`. A Builder's row also has `type`, the name of its block.
 - **A record is an envelope.** `{ id, title?, values, display?, can, version, trashed? }`: the field values apart
   from what the server says about the record, so a field may be called anything. `title` is the record's title, as
   global search shows it. A create sends `{ values }`, an update `{ values, version }`, a record action
