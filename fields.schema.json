@@ -25,7 +25,12 @@
           "const": true
         },
         "readonly": {
+          "description": "Deprecated since 1.2, to go in 2.0: `editable: false` says it. A server of 1.0–1.1 sends it, so a client still reads it.",
           "const": true
+        },
+        "editable": {
+          "description": "Absent: writable. `false`: read-only for this user, who sees it; their input is ignored. `\"create\"`: writable on create, read-only on a saved record, whose update ignores its input. Since 1.2.",
+          "enum": [false, "create"]
         },
         "default": {
           "$ref": "common.schema.json#/$defs/Scalar"
@@ -144,6 +149,10 @@
           ],
           "unevaluatedProperties": false,
           "properties": {
+            "minLength": {
+              "type": "integer",
+              "minimum": 1
+            },
             "maxLength": {
               "type": "integer",
               "minimum": 1
