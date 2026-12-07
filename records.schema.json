@@ -264,7 +264,7 @@
     },
     "OptionList": {
       "title": "OptionList",
-      "description": "`GET /kabinet/resources/{r}/fields/{field}/options?search&value&depends[...]`, or a many-to-many relation's records to attach, `GET /kabinet/resources/{r}/records/{id}/relations/{relation}/options?search&value`: related records' keys and titles.",
+      "description": "`GET /kabinet/resources/{r}/fields/{field}/options?search&value&page&depends[...]`, or a many-to-many relation's records to attach, `GET /kabinet/resources/{r}/records/{id}/relations/{relation}/options?search&value&page`: related records' keys and titles, 50 a page. `page` counts from 1; one that isn't a page number is 1, one past the last has no options.",
       "type": "object",
       "required": [
         "data"
@@ -275,6 +275,10 @@
           "items": {
             "$ref": "common.schema.json#/$defs/Choice"
           }
+        },
+        "more": {
+          "const": true,
+          "description": "A next page has more options. Absent on the last page and for `value`."
         }
       },
       "additionalProperties": false
