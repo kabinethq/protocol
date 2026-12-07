@@ -68,6 +68,12 @@
           "$ref": "#/$defs/MarkdownEditor"
         },
         {
+          "$ref": "#/$defs/RichEditor"
+        },
+        {
+          "$ref": "#/$defs/CodeEditor"
+        },
+        {
           "$ref": "#/$defs/NumberInput"
         },
         {
@@ -174,6 +180,79 @@
       },
       "additionalProperties": false,
       "description": "A text field written in Markdown; the value is the Markdown source."
+    },
+    "RichEditor": {
+      "title": "RichEditor",
+      "type": "object",
+      "required": [
+        "key",
+        "component",
+        "props"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/FieldKey"
+        },
+        "component": {
+          "const": "RichEditor"
+        },
+        "props": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/FormProps"
+            }
+          ],
+          "unevaluatedProperties": false,
+          "properties": {
+            "maxLength": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Formatted text; the value is HTML. The server keeps only the editor's markup: p, br, strong, em, u, s, code, pre, blockquote, h2, h3, ul, ol, li, hr, and a with an http, https or mailto href. Anything else is removed on save and when sent."
+    },
+    "CodeEditor": {
+      "title": "CodeEditor",
+      "type": "object",
+      "required": [
+        "key",
+        "component",
+        "props"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/FieldKey"
+        },
+        "component": {
+          "const": "CodeEditor"
+        },
+        "props": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/FormProps"
+            }
+          ],
+          "unevaluatedProperties": false,
+          "properties": {
+            "maxLength": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "language": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What the code is written in, such as json, sql or html: a hint for highlighting only."
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Source code or other plain text kept exactly as typed, shown in a monospace font."
     },
     "NumberInput": {
       "title": "NumberInput",
@@ -1123,7 +1202,7 @@
     },
     "RangeFilter": {
       "title": "RangeFilter",
-      "description": "`filter[key][min]` / `filter[key][max]`.",
+      "description": "`filter[key][min]` / `filter[key][max]`: whole numbers, or with `decimal` numbers such as `9.99` too.",
       "type": "object",
       "required": [
         "key",
@@ -1144,7 +1223,12 @@
               "$ref": "#/$defs/FilterProps"
             }
           ],
-          "unevaluatedProperties": false
+          "unevaluatedProperties": false,
+          "properties": {
+            "decimal": {
+              "const": true
+            }
+          }
         }
       },
       "additionalProperties": false
