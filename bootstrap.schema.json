@@ -42,6 +42,9 @@
         },
         "theme": {
           "$ref": "#/$defs/Theme"
+        },
+        "timezone": {
+          "$ref": "common.schema.json#/$defs/TimeZone"
         }
       },
       "additionalProperties": false

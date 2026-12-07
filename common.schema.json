@@ -24,6 +24,12 @@
       "format": "date",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     },
+    "TimeZone": {
+      "title": "TimeZone",
+      "description": "An IANA time zone (`Europe/Kyiv`, `UTC`) moments are shown and entered in: a field's `props.timezone`, else the bootstrap's (the panel's), else the user's own. The wire value stays a `Moment` in UTC.",
+      "type": "string",
+      "minLength": 1
+    },
     "Scalar": {
       "title": "Scalar",
       "description": "A single value: records are flat, a relation's column comes as its own `relation.column` key.",

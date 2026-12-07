@@ -71,6 +71,12 @@
           "$ref": "#/$defs/NumberInput"
         },
         {
+          "$ref": "#/$defs/DatePicker"
+        },
+        {
+          "$ref": "#/$defs/DateTimePicker"
+        },
+        {
           "$ref": "#/$defs/Select"
         },
         {
@@ -195,6 +201,67 @@
           "properties": {
             "min": {
               "type": "number"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DatePicker": {
+      "title": "DatePicker",
+      "description": "A day: the value is a `Day` (`2026-12-07`), never shifted by a time zone.",
+      "type": "object",
+      "required": [
+        "key",
+        "component",
+        "props"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/FieldKey"
+        },
+        "component": {
+          "const": "DatePicker"
+        },
+        "props": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/FormProps"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "DateTimePicker": {
+      "title": "DateTimePicker",
+      "description": "A moment: the value is a `Moment` in UTC; the client shows and takes it in the field's `timezone`, else the panel's, else the user's own.",
+      "type": "object",
+      "required": [
+        "key",
+        "component",
+        "props"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/FieldKey"
+        },
+        "component": {
+          "const": "DateTimePicker"
+        },
+        "props": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/FormProps"
+            }
+          ],
+          "unevaluatedProperties": false,
+          "properties": {
+            "timezone": {
+              "$ref": "common.schema.json#/$defs/TimeZone"
             }
           }
         }
@@ -591,6 +658,12 @@
               "$ref": "#/$defs/NumberInput"
             },
             {
+              "$ref": "#/$defs/DatePicker"
+            },
+            {
+              "$ref": "#/$defs/DateTimePicker"
+            },
+            {
               "$ref": "#/$defs/Select"
             },
             {
@@ -706,6 +779,9 @@
           "$ref": "#/$defs/NumberColumn"
         },
         {
+          "$ref": "#/$defs/DateColumn"
+        },
+        {
           "$ref": "#/$defs/BadgeColumn"
         },
         {
@@ -777,6 +853,42 @@
                   "avg"
                 ]
               }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DateColumn": {
+      "title": "DateColumn",
+      "type": "object",
+      "required": [
+        "key",
+        "component",
+        "props"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/FieldKey"
+        },
+        "component": {
+          "const": "DateColumn"
+        },
+        "props": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/ColumnProps"
+            }
+          ],
+          "unevaluatedProperties": false,
+          "properties": {
+            "time": {
+              "const": true,
+              "description": "The value is a moment (`Moment`), shown in the user's time zone; without it, a day (`Day`)."
+            },
+            "timezone": {
+              "$ref": "common.schema.json#/$defs/TimeZone"
             }
           }
         }
@@ -908,6 +1020,9 @@
         },
         {
           "$ref": "#/$defs/RangeFilter"
+        },
+        {
+          "$ref": "#/$defs/DateRangeFilter"
         }
       ]
     },
@@ -1031,6 +1146,43 @@
       },
       "additionalProperties": false
     },
+    "DateRangeFilter": {
+      "title": "DateRangeFilter",
+      "description": "`filter[key][from]` (inclusive) / `filter[key][before]` (exclusive), either may be left out: days (`Day`), or with `time` moments (`Moment`). The client turns the days a user picks into the moments they begin in the user's time zone, so `from=2026-12-01&before=2026-12-08` is the first week of December.",
+      "type": "object",
+      "required": [
+        "key",
+        "component",
+        "props"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/FieldKey"
+        },
+        "component": {
+          "const": "DateRangeFilter"
+        },
+        "props": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/FilterProps"
+            }
+          ],
+          "unevaluatedProperties": false,
+          "properties": {
+            "time": {
+              "const": true,
+              "description": "The value is a moment (`Moment`), shown in the user's time zone; without it, a day (`Day`)."
+            },
+            "timezone": {
+              "$ref": "common.schema.json#/$defs/TimeZone"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "Entry": {
       "title": "Entry",
       "description": "A read-only value of the view page, visible by the same rules as its field or column.",
@@ -1044,6 +1196,9 @@
         },
         {
           "$ref": "#/$defs/NumberEntry"
+        },
+        {
+          "$ref": "#/$defs/DateEntry"
         },
         {
           "$ref": "#/$defs/BadgeEntry"
@@ -1115,6 +1270,42 @@
             }
           ],
           "unevaluatedProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "DateEntry": {
+      "title": "DateEntry",
+      "type": "object",
+      "required": [
+        "key",
+        "component",
+        "props"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/FieldKey"
+        },
+        "component": {
+          "const": "DateEntry"
+        },
+        "props": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/EntryProps"
+            }
+          ],
+          "unevaluatedProperties": false,
+          "properties": {
+            "time": {
+              "const": true,
+              "description": "The value is a moment (`Moment`), shown in the user's time zone; without it, a day (`Day`)."
+            },
+            "timezone": {
+              "$ref": "common.schema.json#/$defs/TimeZone"
+            }
+          }
         }
       },
       "additionalProperties": false
@@ -1394,6 +1585,9 @@
         },
         {
           "$ref": "#/$defs/NumberEntry"
+        },
+        {
+          "$ref": "#/$defs/DateEntry"
         },
         {
           "$ref": "#/$defs/BadgeEntry"

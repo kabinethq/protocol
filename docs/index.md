@@ -26,7 +26,11 @@ resources and pages never touch the protocol directly.
   and so are foreign keys and `ids` lists. The backend decides what a key looks like; a key it cannot read
   is a `404`.
 - **Dates are ISO 8601.** A moment is in UTC with `Z` (`2026-12-03T10:15:30Z`, fractional seconds optional);
-  a day is `YYYY-MM-DD`. The frontend shows moments in the user's time zone and days without shifting.
+  a day is `YYYY-MM-DD`. Days are never shifted. Moments are shown and entered in a time zone: the field's
+  `props.timezone`, else the panel's `timezone` from the bootstrap, else the user's own. The zone never changes
+  the wire value, which stays in UTC. A date range filter (`DateRangeFilter`) takes `filter[key][from]`
+  (inclusive) and `filter[key][before]` (exclusive): days, or with `time` moments, which the frontend works out
+  from the days the user picks, in that same zone.
 - **Validation errors:** `422 { message, errors }`, exactly one message per field. A Repeater's row
   error is keyed `key.index.field` (`contacts.0.name`).
 - **Values are scalars, except a Repeater's:** a list of rows (`Rows`), each a flat object of its fields'
