@@ -1282,6 +1282,9 @@
           "$ref": "#/$defs/TextEntry"
         },
         {
+          "$ref": "#/$defs/HtmlEntry"
+        },
+        {
           "$ref": "#/$defs/NumberEntry"
         },
         {
@@ -1333,6 +1336,34 @@
         }
       },
       "additionalProperties": false
+    },
+    "HtmlEntry": {
+      "title": "HtmlEntry",
+      "type": "object",
+      "required": [
+        "key",
+        "component",
+        "props"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/FieldKey"
+        },
+        "component": {
+          "const": "HtmlEntry"
+        },
+        "props": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/EntryProps"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "Formatted text from HTML, such as a RichEditor's. The server sends only the RichEditor's markup; the client renders it apart from the page's styles."
     },
     "NumberEntry": {
       "title": "NumberEntry",
