@@ -62,6 +62,13 @@ resources and pages never touch the protocol directly.
   menu from them. An `icon` is a name in the frontend's icon registry; an unknown name shows no icon.
 - **A table may open records its own way.** A table block's `form_mode` (`page`, `modal`, `drawer`) beats the
   resource's for the records it opens, their form and its "+ New": a list opening pages, a relation manager drawers.
+- **A relation manager lists a record's relation.** A table block's `relation` names a relation of the page's
+  record. Its requests carry `via[resource]`, `via[record]` and `via[relation]` (the page's resource, its record's
+  key, the relation): the list, an action over `all` and a standalone action's `query`, and a create. The server
+  lists only the record's related records among those the user may see, and a create through it joins them:
+  `has_many` sets the foreign key (a morph's type and key too), `many_to_many` attaches the new record. A
+  `many_to_many` relation is linked and unlinked at `…/records/{id}/relations/{relation}/attach` and `/detach`
+  (`{ ids }`), with candidates at `/options`; both need `update` on the record.
 - **Flags are written only as `true`.** An optional flag that is off is simply absent.
 - **Sessions, not tokens.** The panel is a same-site SPA: framework session plus CSRF
   (`XSRF-TOKEN` cookie → `X-XSRF-TOKEN` header).
