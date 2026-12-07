@@ -31,6 +31,9 @@ resources and pages never touch the protocol directly.
   the wire value, which stays in UTC. A date range filter (`DateRangeFilter`) takes `filter[key][from]`
   (inclusive) and `filter[key][before]` (exclusive): days, or with `time` moments, which the frontend works out
   from the days the user picks, in that same zone.
+- **Language:** the bootstrap's `locale` (BCP 47) names the language the backend writes labels and messages in;
+  the frontend shows its own text in it. Text keeps no translation keys on the wire: the backend sends it
+  translated.
 - **Validation errors:** `422 { message, errors }`, exactly one message per field. A Repeater's row
   error is keyed `key.index.field` (`contacts.0.name`).
 - **Values are scalars, except a Repeater's:** a list of rows (`Rows`), each a flat object of its fields'
