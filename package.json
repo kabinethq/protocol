@@ -1,0 +1,20 @@
+{
+  "name": "@kabinet/protocol",
+  "version": "1.0.0",
+  "description": "The kabinet protocol as JSON Schema (draft 2020-12): the contract between any kabinet backend and frontend.",
+  "license": "MIT",
+  "homepage": "https://kabinethq.com/guide/protocol",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kabinethq/protocol.git"
+  },
+  "keywords": ["kabinet", "protocol", "json-schema", "admin", "panel"],
+  "exports": {
+    "./*.schema.json": "./*.schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["*.schema.json", "README.md", "LICENSE"],
+  "publishConfig": {
+    "access": "public"
+  }
+}

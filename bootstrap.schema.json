@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kabinethq.com/protocol/1/bootstrap.schema.json",
+  "title": "Bootstrap",
+  "description": "`GET /kabinet/bootstrap`: what this user may open, and how notifications reach them.",
+  "$defs": {
+    "Bootstrap": {
+      "title": "Bootstrap",
+      "type": "object",
+      "required": [
+        "protocol",
+        "resources",
+        "pages",
+        "menu",
+        "notifications"
+      ],
+      "properties": {
+        "protocol": {
+          "$ref": "common.schema.json#/$defs/ProtocolVersion"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MenuItem"
+          }
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MenuItem"
+          }
+        },
+        "menu": {
+          "description": "The menu as the user sees it, in order: links to resources and pages, and groups of them. Entries the user may not open are already left out, and so are groups left empty.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MenuEntry"
+          }
+        },
+        "notifications": {
+          "$ref": "#/$defs/NotificationsConfig"
+        },
+        "theme": {
+          "$ref": "#/$defs/Theme"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A resource or page the user may open, in registration order. The menu itself is `menu`.",
+      "type": "object",
+      "required": [
+        "name",
+        "label"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "group": {
+          "description": "The groups it sits in, outermost first, by label: items with the same path share their groups, which keep the order of their first item. Absent: at the top.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "icon": {
+          "description": "An icon's name in the frontend's registry (Lucide's names for the built-in set). An unknown name shows no icon.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "MenuEntry": {
+      "title": "MenuEntry",
+      "description": "A menu link to a resource, a page or an address, or a group of entries.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/MenuResourceLink"
+        },
+        {
+          "$ref": "#/$defs/MenuPageLink"
+        },
+        {
+          "$ref": "#/$defs/MenuUrlLink"
+        },
+        {
+          "$ref": "#/$defs/MenuGroup"
+        }
+      ]
+    },
+    "MenuResourceLink": {
+      "title": "MenuResourceLink",
+      "description": "Opens the resource it names: its list; with `filters`, the list with those filters set (the user may change them); with `record`, that record (its view page, or its form without one); with `create`, the create form. At most one of the three.",
+      "type": "object",
+      "required": [
+        "label",
+        "resource"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "icon": {
+          "description": "An icon's name in the frontend's registry. An unknown name shows no icon.",
+          "type": "string",
+          "minLength": 1
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "filters": {
+          "description": "Filter values by filter key, as the list's `filter[…]` query takes them: `{ \"status\": \"paid\", \"price\": { \"min\": \"5\" } }`.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": true
+        },
+        "record": {
+          "$ref": "common.schema.json#/$defs/Key"
+        },
+        "create": {
+          "const": true
+        }
+      },
+      "additionalProperties": false,
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "filters",
+              "record"
+            ]
+          },
+          {
+            "required": [
+              "filters",
+              "create"
+            ]
+          },
+          {
+            "required": [
+              "record",
+              "create"
+            ]
+          }
+        ]
+      }
+    },
+    "MenuPageLink": {
+      "title": "MenuPageLink",
+      "description": "Opens the page it names.",
+      "type": "object",
+      "required": [
+        "label",
+        "page"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "icon": {
+          "description": "An icon's name in the frontend's registry. An unknown name shows no icon.",
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "MenuUrlLink": {
+      "title": "MenuUrlLink",
+      "description": "Goes to an address outside the panel's screens: a path on the same site, or another site's absolute URL, which opens in a new tab.",
+      "type": "object",
+      "required": [
+        "label",
+        "url"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "icon": {
+          "description": "An icon's name in the frontend's registry. An unknown name shows no icon.",
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "description": "A path (`/…`) or an `http`/`https` URL: never a script.",
+          "type": "string",
+          "pattern": "^(/(?!/)|https?://)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MenuGroup": {
+      "title": "MenuGroup",
+      "description": "A group of entries, never empty.",
+      "type": "object",
+      "required": [
+        "label",
+        "items"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "icon": {
+          "description": "An icon's name in the frontend's registry. An unknown name shows no icon.",
+          "type": "string",
+          "minLength": 1
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/MenuEntry"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Theme": {
+      "title": "Theme",
+      "description": "The look the panel starts in: `light`, `dark`, or `system` (the device's). With `switcher`, the user may change it; their choice stays on their device. Without `theme`, the device's, no switcher. `name`: the visual theme the panel starts in, a frontend theme plugin's name such as `slate`; without it, the panel's default theme. With `picker`, the user may choose among the themes the frontend has; their choice stays on their device. Without `picker`, `name` is the only theme.",
+      "type": "object",
+      "required": [
+        "default"
+      ],
+      "properties": {
+        "default": {
+          "enum": [
+            "system",
+            "light",
+            "dark"
+          ]
+        },
+        "switcher": {
+          "const": true
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "picker": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "NotificationsConfig": {
+      "title": "NotificationsConfig",
+      "description": "`poll`: seconds between polls; `realtime`: how new notifications are pushed, `null` when the backend has no realtime transport the protocol knows (the client then only polls).",
+      "type": "object",
+      "required": [
+        "poll",
+        "realtime"
+      ],
+      "properties": {
+        "poll": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "realtime": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/PusherRealtime"
+            },
+            {
+              "$ref": "#/$defs/CentrifugoRealtime"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "PusherRealtime": {
+      "title": "PusherRealtime",
+      "description": "A Pusher-protocol server (Reverb, Soketi, Pusher). `channel` is the user's private channel `private-kabinet.users.{id}`; `authEndpoint` signs a subscription to it.",
+      "type": "object",
+      "required": [
+        "transport",
+        "key",
+        "host",
+        "port",
+        "scheme",
+        "authEndpoint",
+        "channel",
+        "event"
+      ],
+      "properties": {
+        "transport": {
+          "const": "pusher"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "scheme": {
+          "enum": [
+            "http",
+            "https"
+          ]
+        },
+        "authEndpoint": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "Where the signed-in user gets the transport's authorization (same origin, session and CSRF)."
+        },
+        "channel": {
+          "type": "string",
+          "pattern": "^private-kabinet\\.users\\.[^.]+$"
+        },
+        "event": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "CentrifugoRealtime": {
+      "title": "CentrifugoRealtime",
+      "description": "A Centrifugo server. `url`: its WebSocket endpoint; `authEndpoint` gives a connection token; `channel` is the user-limited channel `kabinet.users#{id}`, which Centrifugo lets only that user join.",
+      "type": "object",
+      "required": [
+        "transport",
+        "url",
+        "authEndpoint",
+        "channel",
+        "event"
+      ],
+      "properties": {
+        "transport": {
+          "const": "centrifugo"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^wss?://[^/]+/"
+        },
+        "authEndpoint": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "Where the signed-in user gets the transport's authorization (same origin, session and CSRF)."
+        },
+        "channel": {
+          "type": "string",
+          "pattern": "^kabinet\\.users#[^,#]+$"
+        },
+        "event": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
