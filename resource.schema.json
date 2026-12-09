@@ -138,6 +138,10 @@
         "searchable": {
           "type": "boolean"
         },
+        "filters_dropdown": {
+          "description": "The toolbar's filters sit in a dropdown behind a Filters button, next to the search, instead of in the bar. Absent: in the bar. Since 1.6.",
+          "const": true
+        },
         "per_page": {
           "type": "integer",
           "minimum": 1
@@ -212,6 +216,15 @@
         },
         "destructive": {
           "const": true
+        },
+        "icon": {
+          "description": "An icon's name in the frontend's registry (Lucide's names for the built-in set), shown on its button. An unknown name shows no icon. Since 1.6.",
+          "type": "string",
+          "minLength": 1
+        },
+        "button": {
+          "description": "How its button shows: `icon`, `label` or `both`; absent, the panel's `buttons`. Without an icon it shows its label. Since 1.6.",
+          "$ref": "common.schema.json#/$defs/ButtonShow"
         },
         "queued": {
           "const": true

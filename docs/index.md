@@ -74,6 +74,19 @@ resources and pages never touch the protocol directly.
 - **A form field may carry a hint.** `props.helper_text` (since 1.4), shown under the field.
 - **A Password holds any secret.** Since 1.5 its `props.minLength` says the shortest it takes when not 8 (0 for
   any), and `props.multiline` edits it in a textarea, line breaks kept (a PEM key).
+- **A field may take the whole width.** Since 1.6 a form field's `props.full_width` widens it past the column the
+  others share, such as a rich text editor; a client that doesn't know it shows it as wide as the rest.
+- **Buttons may show icons.** Since 1.6 an action may name an `icon` and say how its `button` shows (`icon`,
+  `label` or `both`); the bootstrap's `buttons` is the default for the panel's own buttons and the actions that don't
+  say. Absent: `both`. A button without an icon shows its label; an icon-only one keeps its label for screen readers.
+- **A filter may start set.** Since 1.6 a filter's `props.default` is the value it starts with, as the client sends it;
+  with `props.required` it can't be cleared, and the server takes `default` when the list query has no value for it
+  (a report's year).
+- **Summaries may be named.** Since 1.6 a `NumberColumn`'s `props.summary_labels` names its summaries in the
+  footer instead of the client's own name, by summary: a text, or `false` for the number alone.
+- **Filters may sit in a dropdown.** Since 1.6 a table's `filters_dropdown` puts the toolbar's filters behind a
+  Filters button next to the search. A table's `searchable` is false when it shows no search box, though a picker
+  may still search its list.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent.

@@ -43,6 +43,10 @@
         "theme": {
           "$ref": "#/$defs/Theme"
         },
+        "buttons": {
+          "description": "How the panel's buttons show by default, its own (New, Edit, Save…) and actions': `icon`, `label` or `both`; absent, `both`. A button without an icon shows its label. Since 1.6.",
+          "$ref": "common.schema.json#/$defs/ButtonShow"
+        },
         "timezone": {
           "$ref": "common.schema.json#/$defs/TimeZone"
         },

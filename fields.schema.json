@@ -29,6 +29,10 @@
         "required": {
           "const": true
         },
+        "full_width": {
+          "description": "The field takes the form's whole width, not the narrower column the others share (a rich text editor). Since 1.6.",
+          "const": true
+        },
         "readonly": {
           "description": "Deprecated since 1.2, to go in 2.0: `editable: false` says it. A server of 1.0–1.1 sends it, so a client still reads it.",
           "const": true
@@ -1154,6 +1158,26 @@
                   "avg"
                 ]
               }
+            },
+            "summary_labels": {
+              "description": "The footer's names for the summaries, by summary, instead of the client's own: a text, or false for the number alone (`33 695`, not `Sum 33 695`).",
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "sum",
+                  "avg"
+                ]
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "const": false
+                  }
+                ]
+              }
             }
           }
         }
@@ -1299,7 +1323,30 @@
       "properties": {
         "label": {
           "type": "string"
+        },
+        "default": {
+          "description": "Since 1.6. The value the filter starts with, as the client sends it: `filter[key]=default`, or a range's parts (`{ \"min\": \"5\" }`). The user may clear it, unless `required`.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "required": {
+          "description": "Since 1.6. The filter can't be cleared: without a value the server takes `default`, which it always has.",
+          "const": true
         }
+      },
+      "dependentRequired": {
+        "required": [
+          "default"
+        ]
       }
     },
     "Filter": {
