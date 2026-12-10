@@ -87,6 +87,13 @@ resources and pages never touch the protocol directly.
 - **Filters may sit in a dropdown.** Since 1.6 a table's `filters_dropdown` puts the toolbar's filters behind a
   Filters button next to the search. A table's `searchable` is false when it shows no search box, though a picker
   may still search its list.
+- **An action may send the user to a URL.** Since 1.7 its effect may be `url`: an `http(s)` or same-site address
+  (`/…`), in a new tab with `new_tab`; a client that doesn't know it says the action's done.
+- **Rows may open by buttons only.** Since 1.7 a table's `actions_column` lists which of View, Edit and Delete each
+  row shows as icons (as its `can` allows too), with its actions in one menu; a click on the row no longer opens it.
+  With `actions_menu` those go in the menu too, first.
+- **A record action says where it shows.** Since 1.7 its `show_on` lists `table`, `view` and `edit` (the form of an
+  existing record); absent, `table` and `view`.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent.
