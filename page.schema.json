@@ -268,6 +268,10 @@
         },
         "form_mode": {
           "$ref": "resource.schema.json#/$defs/FormMode"
+        },
+        "view_mode": {
+          "$ref": "resource.schema.json#/$defs/FormMode",
+          "description": "How a record's view page opened from it shows, over its `form_mode`."
         }
       },
       "additionalProperties": false,

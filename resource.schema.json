@@ -55,6 +55,10 @@
         "form_mode": {
           "$ref": "#/$defs/FormMode"
         },
+        "view_mode": {
+          "$ref": "#/$defs/FormMode",
+          "description": "How the view page opens, when not as `form_mode`. Its \"Edit\" opens the form as `form_mode`, over the view page when that's a dialog."
+        },
         "infolist": {
           "type": "array",
           "items": {

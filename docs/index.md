@@ -96,6 +96,8 @@ resources and pages never touch the protocol directly.
   existing record); absent, `table` and `view`.
 - **A filter may be free text.** Since 1.8 a `TextFilter` sends `filter[key]=text`; the server matches it its own way
   (by default the column equal to it), and a blank one is unset.
+- **The view page may open its own way.** Since 1.9 a resource's `view_mode` (and a table block's) opens its view
+  page apart from its form: a page whose "Edit" opens a drawer over it, say. Absent, it opens as `form_mode`.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent.
