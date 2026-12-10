@@ -94,6 +94,8 @@ resources and pages never touch the protocol directly.
   With `actions_menu` those go in the menu too, first.
 - **A record action says where it shows.** Since 1.7 its `show_on` lists `table`, `view` and `edit` (the form of an
   existing record); absent, `table` and `view`.
+- **A filter may be free text.** Since 1.8 a `TextFilter` sends `filter[key]=text`; the server matches it its own way
+  (by default the column equal to it), and a blank one is unset.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent.

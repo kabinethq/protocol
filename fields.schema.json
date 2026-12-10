@@ -6,7 +6,7 @@
   "$defs": {
     "FieldKey": {
       "title": "FieldKey",
-      "description": "A column of the model, or `relation.column` in a table or an infolist.",
+      "description": "A column of the model, or `relation.column`: a to-one related record's, in a table or an infolist; in a form (since 1.8), a has-one or morph-one related record's.",
       "type": "string",
       "minLength": 1
     },
@@ -1371,8 +1371,23 @@
         },
         {
           "$ref": "#/$defs/DateRangeFilter"
+        },
+        {
+          "$ref": "#/$defs/TextFilter"
         }
       ]
+    },
+    "TextFilter": {
+      "title": "TextFilter",
+      "description": "Since 1.8. `filter[key]=text`: free text the server matches its own way (an exact column by default).",
+      "type": "object",
+      "required": ["key", "component", "props"],
+      "properties": {
+        "key": { "$ref": "#/$defs/FieldKey" },
+        "component": { "const": "TextFilter" },
+        "props": { "type": "object", "allOf": [{ "$ref": "#/$defs/FilterProps" }], "unevaluatedProperties": false }
+      },
+      "additionalProperties": false
     },
     "BooleanFilter": {
       "title": "BooleanFilter",
