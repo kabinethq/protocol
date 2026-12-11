@@ -118,10 +118,14 @@ resources and pages never touch the protocol directly.
   `group` are gone. New in 1.14: the bootstrap's `headings: bar` (cards' titles as a strip, their actions at its
   right), a table block's `heading` (its own title, or `false` for none) and an action's `display.menu` (its button
   in the `⋯` menu), a table block's `per_page`, a column's `toggleable` (`shown` or `hidden`: the user may hide it) and `copyable`, and an entry's `copyable`.
+- **The look is the theme's unless the backend says.** Since 1.15 a table's `ui` holds only what the backend set:
+  `density`, `sticky`, `filters` and each of its flags may be absent, and then the theme's default applies, else the
+  frontend's (`normal`, not sticky, filters in the bar, the Filters button with its label and count, chips on). The
+  bootstrap's `headings` may say `plain` too; absent, the theme's default, else `plain`.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the
-  exception: the server resolves the panel's defaults into it, so it says `false` too.
+  exception: a flag there may be `false`, to override the theme's default.
 - **Sessions, not tokens.** The panel is a same-site SPA: framework session plus CSRF
   (`XSRF-TOKEN` cookie → `X-XSRF-TOKEN` header).
 

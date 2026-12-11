@@ -1,6 +1,6 @@
 {
   "name": "@kabinet/protocol",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "description": "The kabinet protocol as JSON Schema (draft 2020-12): the contract between any kabinet backend and frontend.",
   "license": "MIT",
   "homepage": "https://kabinethq.com/guide/protocol",

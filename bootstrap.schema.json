@@ -70,8 +70,11 @@
           "$ref": "common.schema.json#/$defs/ButtonShow"
         },
         "headings": {
-          "description": "Since 1.14. How cards show their heading: absent, a title over the card's toolbar; `bar`, a strip across its top with the card's actions at its right.",
-          "const": "bar"
+          "description": "How cards show their heading: `plain`, a title over the card's toolbar; `bar`, a strip across its top with the card's actions at its right. Absent: the theme's default, else `plain`. Since 1.14; `plain` since 1.15.",
+          "enum": [
+            "plain",
+            "bar"
+          ]
         },
         "timezone": {
           "$ref": "common.schema.json#/$defs/TimeZone"

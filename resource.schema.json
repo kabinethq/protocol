@@ -329,13 +329,10 @@
     },
     "TableUi": {
       "title": "TableUi",
-      "description": "How the table looks; the server resolved the panel's defaults into it. Since 1.14 (was `searchable`, `filters_dropdown`, `actions_column`, `actions_menu`, `per_page_options`).",
+      "description": "How the table looks. Only `search` is always there; a look the backend leaves out is the theme's or the frontend's default (`density` normal, `sticky` off, `filters` in the bar, the Filters button with its label and count, chips on). Since 1.14 (was `searchable`, `filters_dropdown`, `actions_column`, `actions_menu`, `per_page_options`); since 1.15 the look's fields are optional.",
       "type": "object",
       "required": [
-        "search",
-        "filters",
-        "density",
-        "sticky"
+        "search"
       ],
       "properties": {
         "search": {
@@ -344,12 +341,6 @@
         },
         "filters": {
           "type": "object",
-          "required": [
-            "menu",
-            "label",
-            "count",
-            "chips"
-          ],
           "properties": {
             "menu": {
               "type": "boolean",
@@ -417,10 +408,6 @@
         },
         "sticky": {
           "type": "object",
-          "required": [
-            "header",
-            "column"
-          ],
           "properties": {
             "header": {
               "type": "boolean",
