@@ -111,7 +111,7 @@ resources and pages never touch the protocol directly.
 - **1.14 regroups what earlier minors added** (1.x is pre-stable): a resource's `form_mode` and `view_mode` are
   `open: { form, view? }` (a table block's too); `record_pages` are `pages.record`, each with its `layout`; a
   table's `searchable`, `filters_dropdown`, `actions_column`, `actions_menu` and `per_page_options` are
-  `ui: { search, filters: { menu }, actions?: { column, menu }, per_page_options? }`; an action's `button`, `group`
+  `ui: { search, filters: { menu, label, count, chips }, actions?: { column, menu }, per_page_options?, density, sticky: { header, column } }`; an action's `button`, `group`
   and `show_on` are `display: { show?, group?, on? }`; a list's `meta.total` is `meta.filtered`, and `meta.total`
   now counts every record while filters or a search narrow the list, when the backend counts it; the realtime
   config's `authEndpoint` is `auth_endpoint`. A field's `readonly` (since 1.2 `editable: false`) and a menu item's

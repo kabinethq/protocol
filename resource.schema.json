@@ -333,7 +333,9 @@
       "type": "object",
       "required": [
         "search",
-        "filters"
+        "filters",
+        "density",
+        "sticky"
       ],
       "properties": {
         "search": {
@@ -343,12 +345,27 @@
         "filters": {
           "type": "object",
           "required": [
-            "menu"
+            "menu",
+            "label",
+            "count",
+            "chips"
           ],
           "properties": {
             "menu": {
               "type": "boolean",
               "description": "The toolbar's filters sit in a dropdown behind a Filters button, next to the search, instead of in the bar."
+            },
+            "label": {
+              "type": "boolean",
+              "description": "The Filters button shows its label; with neither this nor `count`, its icon alone."
+            },
+            "count": {
+              "type": "boolean",
+              "description": "The Filters button shows how many filters are set."
+            },
+            "chips": {
+              "type": "boolean",
+              "description": "The filters set show as removable chips under the toolbar."
             }
           },
           "additionalProperties": false
@@ -389,7 +406,32 @@
             "minimum": 1,
             "maximum": 100
           },
-          "description": "Page sizes the list offers; includes `per_page`. Only for the UI: the server's `per_page` rules are unchanged."
+          "description": "Page sizes the list offers; includes `per_page`. Only for the UI: the server's `per_page` rules are unchanged. Absent on a table without pages."
+        },
+        "density": {
+          "enum": [
+            "normal",
+            "compact"
+          ],
+          "description": "How tall its rows are, until the user picks in the table's settings."
+        },
+        "sticky": {
+          "type": "object",
+          "required": [
+            "header",
+            "column"
+          ],
+          "properties": {
+            "header": {
+              "type": "boolean",
+              "description": "The header row stays on screen as the rows scroll."
+            },
+            "column": {
+              "type": "boolean",
+              "description": "The first column stays on screen as the table scrolls sideways."
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
