@@ -282,6 +282,18 @@
             "minLength": 1
           }
         },
+        "heading": {
+          "description": "Since 1.14. The card's heading: this text, or `false` for none. Absent: a relation manager's is its resource's label, unless a labelled section around it already names it; other tables have none.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "const": false
+            }
+          ]
+        },
         "open": {
           "type": "object",
           "minProperties": 1,

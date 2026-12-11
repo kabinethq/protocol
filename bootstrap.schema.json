@@ -69,6 +69,10 @@
           "description": "How the panel's buttons show by default, its own (New, Edit, Save…) and actions': `icon`, `label` or `both`; absent, `both`. A button without an icon shows its label. Since 1.6.",
           "$ref": "common.schema.json#/$defs/ButtonShow"
         },
+        "headings": {
+          "description": "Since 1.14. How cards show their heading: absent, a title over the card's toolbar; `bar`, a strip across its top with the card's actions at its right.",
+          "const": "bar"
+        },
         "timezone": {
           "$ref": "common.schema.json#/$defs/TimeZone"
         },

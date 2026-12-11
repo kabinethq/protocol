@@ -227,6 +227,10 @@
               "minLength": 1,
               "description": "The UI shows the actions of one group together, in a dropdown with this label."
             },
+            "menu": {
+              "const": true,
+              "description": "Its button goes in the `⋯` menu where it shows (a card's header, a bulk bar), not out on its own."
+            },
             "on": {
               "description": "Where a record action's button shows: a table's rows, the view page, the edit form. Absent: `table` and `view`. An `actions` block shows what it names wherever it is.",
               "type": "array",

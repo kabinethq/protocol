@@ -115,7 +115,9 @@ resources and pages never touch the protocol directly.
   and `show_on` are `display: { show?, group?, on? }`; a list's `meta.total` is `meta.filtered`, and `meta.total`
   now counts every record while filters or a search narrow the list, when the backend counts it; the realtime
   config's `authEndpoint` is `auth_endpoint`. A field's `readonly` (since 1.2 `editable: false`) and a menu item's
-  `group` are gone.
+  `group` are gone. New in 1.14: the bootstrap's `headings: bar` (cards' titles as a strip, their actions at its
+  right), a table block's `heading` (its own title, or `false` for none) and an action's `display.menu` (its button
+  in the `⋯` menu).
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the
