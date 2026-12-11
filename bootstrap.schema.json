@@ -46,14 +46,22 @@
         "plugins": {
           "description": "Since 1.13: frontend plugins' options by package name, such as `{ \"@kabinethq/tabs\": { \"new\": \"start\" } }`; each plugin says what its own mean. Absent: none.",
           "type": "object",
-          "additionalProperties": { "type": "object" }
+          "additionalProperties": {
+            "type": "object"
+          }
         },
         "brand": {
           "description": "Since 1.12: what the header shows. `name`: absent, the page's own title (the app's name); `logo`: an image's URL, shown instead of the name, which becomes its text. Absent: the page's title.",
           "type": "object",
           "properties": {
-            "name": { "type": "string", "minLength": 1 },
-            "logo": { "type": "string", "minLength": 1 }
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logo": {
+              "type": "string",
+              "minLength": 1
+            }
           },
           "additionalProperties": false
         },
@@ -87,15 +95,6 @@
         },
         "label": {
           "type": "string"
-        },
-        "group": {
-          "description": "The groups it sits in, outermost first, by label: items with the same path share their groups, which keep the order of their first item. Absent: at the top.",
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
         },
         "icon": {
           "description": "An icon's name in the frontend's registry (Lucide's names for the built-in set). An unknown name shows no icon.",
@@ -316,7 +315,7 @@
     },
     "PusherRealtime": {
       "title": "PusherRealtime",
-      "description": "A Pusher-protocol server (Reverb, Soketi, Pusher). `channel` is the user's private channel `private-kabinet.users.{id}`; `authEndpoint` signs a subscription to it.",
+      "description": "A Pusher-protocol server (Reverb, Soketi, Pusher). `channel` is the user's private channel `private-kabinet.users.{id}`; `auth_endpoint` signs a subscription to it.",
       "type": "object",
       "required": [
         "transport",
@@ -324,7 +323,7 @@
         "host",
         "port",
         "scheme",
-        "authEndpoint",
+        "auth_endpoint",
         "channel",
         "event"
       ],
@@ -351,11 +350,6 @@
             "https"
           ]
         },
-        "authEndpoint": {
-          "type": "string",
-          "pattern": "^/",
-          "description": "Where the signed-in user gets the transport's authorization (same origin, session and CSRF)."
-        },
         "channel": {
           "type": "string",
           "pattern": "^private-kabinet\\.users\\.[^.]+$"
@@ -363,18 +357,23 @@
         "event": {
           "type": "string",
           "minLength": 1
+        },
+        "auth_endpoint": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "Where the signed-in user gets the transport's authorization (same origin, session and CSRF)."
         }
       },
       "additionalProperties": false
     },
     "CentrifugoRealtime": {
       "title": "CentrifugoRealtime",
-      "description": "A Centrifugo server. `url`: its WebSocket endpoint; `authEndpoint` gives a connection token; `channel` is the user-limited channel `kabinet.users#{id}`, which Centrifugo lets only that user join.",
+      "description": "A Centrifugo server. `url`: its WebSocket endpoint; `auth_endpoint` gives a connection token; `channel` is the user-limited channel `kabinet.users#{id}`, which Centrifugo lets only that user join.",
       "type": "object",
       "required": [
         "transport",
         "url",
-        "authEndpoint",
+        "auth_endpoint",
         "channel",
         "event"
       ],
@@ -386,11 +385,6 @@
           "type": "string",
           "pattern": "^wss?://[^/]+/"
         },
-        "authEndpoint": {
-          "type": "string",
-          "pattern": "^/",
-          "description": "Where the signed-in user gets the transport's authorization (same origin, session and CSRF)."
-        },
         "channel": {
           "type": "string",
           "pattern": "^kabinet\\.users#[^,#]+$"
@@ -398,6 +392,11 @@
         "event": {
           "type": "string",
           "minLength": 1
+        },
+        "auth_endpoint": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "Where the signed-in user gets the transport's authorization (same origin, session and CSRF)."
         }
       },
       "additionalProperties": false

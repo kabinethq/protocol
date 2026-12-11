@@ -234,7 +234,7 @@
           "required": [
             "page",
             "per_page",
-            "total",
+            "filtered",
             "last_page"
           ],
           "properties": {
@@ -246,9 +246,15 @@
               "type": "integer",
               "minimum": 1
             },
+            "filtered": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The records the list matches, with its filters and search: what `last_page` counts. Since 1.14 (was `total`)."
+            },
             "total": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 0,
+              "description": "Every record, without the filters and search; only while some narrow the list, and only when the backend counts it. Since 1.14."
             },
             "last_page": {
               "type": "integer",

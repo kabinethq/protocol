@@ -74,7 +74,7 @@
         },
         "page": {
           "type": "string",
-          "description": "Since 1.10: the record page (`record_pages`) to open instead of its view page or form.",
+          "description": "Since 1.10: the record page (`pages.record`) to open instead of its view page or form.",
           "pattern": "^[a-z0-9_-]+$"
         }
       },
