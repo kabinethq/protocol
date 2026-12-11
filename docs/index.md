@@ -196,9 +196,11 @@ client polls in any case: a push only makes the list fresh sooner.
 
 ## Versions
 
-The protocol has a `major.minor` version; the current one, and the first, is **1.0**. A minor version only adds,
-so a server serves every minor of its major. The schema files above describe 1.0 (`/protocol/1/` holds the
-latest minor of major 1).
+The protocol has a `major.minor` version. `/protocol/1/` holds the latest minor of major 1.
+
+**1.x is the pre-stable line:** while it lasts, a minor version may rename, move or drop fields, not only add
+them. Keep the backend and the frontend on the same minor and read the release notes before updating. Protocol 2.0
+will be the first stable version; from then on a minor only adds, so a server serves every minor of its major.
 
 - The client sends `X-Kabinet-Protocol: <major>.<minor>` with every request. `GET /kabinet/bootstrap` answers with
   `protocol: "1.0"`, so a newer client learns what the server lacks.

@@ -3,7 +3,8 @@
 The kabinet protocol as JSON Schema (draft 2020-12): the versioned JSON contract between any kabinet backend
 and any kabinet frontend. For people writing a backend, a client or a test suite against the protocol.
 
-The package's major version is the protocol's version (1.x is protocol 1.0).
+The package's version is the protocol's version. **1.x is pre-stable:** a minor version may rename, move or drop
+fields, so keep the backend and the frontend on the same minor. 2.0 will be the first stable version.
 
 ## Install
 
