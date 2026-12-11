@@ -32,6 +32,13 @@
         },
         "layout": {
           "$ref": "#/$defs/Layout"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "resource.schema.json#/$defs/Action"
+          },
+          "description": "Since 1.12: the page's own actions, on no records (`standalone`), run by `POST /kabinet/pages/{page}/actions/{name}`, answering a `StandaloneResult`. Absent: none."
         }
       },
       "additionalProperties": false

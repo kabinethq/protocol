@@ -105,6 +105,9 @@ resources and pages never touch the protocol directly.
 - **A table block may pick its columns.** Since 1.11 a table block's `columns` names the columns it shows, in order; a
   relation manager without it leaves out the columns that only name the page record. A Repeater's `inline` puts a
   row's fields on one line.
+- **A custom page may have actions.** Since 1.12 a page's schema may list `actions`, all `standalone`: they run by
+  `POST /kabinet/pages/{page}/actions/{name}` with `{ values? }`, and answer `{ effect? }` as a resource's standalone
+  action does. Never queued. The bootstrap may carry a `brand`: the header's `name` and `logo`.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent.

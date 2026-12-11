@@ -43,6 +43,15 @@
         "theme": {
           "$ref": "#/$defs/Theme"
         },
+        "brand": {
+          "description": "Since 1.12: what the header shows. `name`: absent, the page's own title (the app's name); `logo`: an image's URL, shown instead of the name, which becomes its text. Absent: the page's title.",
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "logo": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
         "buttons": {
           "description": "How the panel's buttons show by default, its own (New, Edit, Save…) and actions': `icon`, `label` or `both`; absent, `both`. A button without an icon shows its label. Since 1.6.",
           "$ref": "common.schema.json#/$defs/ButtonShow"
