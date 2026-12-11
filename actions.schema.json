@@ -71,6 +71,11 @@
         },
         "record": {
           "$ref": "common.schema.json#/$defs/Key"
+        },
+        "page": {
+          "type": "string",
+          "description": "Since 1.10: the record page (`record_pages`) to open instead of its view page or form.",
+          "pattern": "^[a-z0-9_-]+$"
         }
       },
       "additionalProperties": false

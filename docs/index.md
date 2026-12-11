@@ -98,6 +98,10 @@ resources and pages never touch the protocol directly.
   (by default the column equal to it), and a blank one is unset.
 - **The view page may open its own way.** Since 1.9 a resource's `view_mode` (and a table block's) opens its view
   page apart from its form: a page whose "Edit" opens a drawer over it, say. Absent, it opens as `form_mode`.
+- **A record may have pages of its own.** Since 1.10 a resource's `record_pages` name them; their trees are in
+  `pages`, and `GET …/records/{id}/view?page={name}` reads the record for one (403 when the user may not open it).
+  Only an `open` effect with `page` leads there.
+- **A value may be a link.** Since 1.10 a row or a view record may carry `urls`: a column's or entry's link by its key.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent.

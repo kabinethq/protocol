@@ -55,6 +55,28 @@
         "form_mode": {
           "$ref": "#/$defs/FormMode"
         },
+        "record_pages": {
+          "type": "array",
+          "description": "Since 1.10: the record's pages besides view and edit, by `name` (its tree in `pages`, its address `/resources/{r}/{id}/{name}`), with their `label`. An `open` effect with `page` goes there; nothing else links to them.",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "label"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
         "view_mode": {
           "$ref": "#/$defs/FormMode",
           "description": "How the view page opens, when not as `form_mode`. Its \"Edit\" opens the form as `form_mode`, over the view page when that's a dialog."
@@ -304,7 +326,10 @@
           "$ref": "page.schema.json#/$defs/Layout"
         }
       },
-      "additionalProperties": false
+      "$comment": "Since 1.10 also a record page's tree, under its name (`record_pages`).",
+      "additionalProperties": {
+        "$ref": "page.schema.json#/$defs/Layout"
+      }
     }
   }
 }
