@@ -272,6 +272,15 @@
         "view_mode": {
           "$ref": "resource.schema.json#/$defs/FormMode",
           "description": "How a record's view page opened from it shows, over its `form_mode`."
+        },
+        "columns": {
+          "type": "array",
+          "description": "Since 1.11. The table's columns this block shows, in this order; all of them when absent. A relation manager without it leaves out the columns that only name the page record (its foreign key, a morph's type and id).",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       },
       "additionalProperties": false,

@@ -102,6 +102,9 @@ resources and pages never touch the protocol directly.
   `pages`, and `GET …/records/{id}/view?page={name}` reads the record for one (403 when the user may not open it).
   Only an `open` effect with `page` leads there.
 - **A value may be a link.** Since 1.10 a row or a view record may carry `urls`: a column's or entry's link by its key.
+- **A table block may pick its columns.** Since 1.11 a table block's `columns` names the columns it shows, in order; a
+  relation manager without it leaves out the columns that only name the page record. A Repeater's `inline` puts a
+  row's fields on one line.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent.

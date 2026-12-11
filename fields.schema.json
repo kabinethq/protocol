@@ -862,6 +862,10 @@
             "maxItems": {
               "type": "integer",
               "minimum": 1
+            },
+            "inline": {
+              "const": true,
+              "description": "Since 1.11. A row's fields on one line, their labels once above the rows."
             }
           }
         }
