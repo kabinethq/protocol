@@ -1066,6 +1066,13 @@
           "type": "string",
           "pattern": "^[0-9]+(\\.[0-9]+)?(rem|px|%|ch)$",
           "description": "The column's width as a CSS length; columns without one share what is left."
+        },
+        "toggleable": {
+          "enum": [
+            "shown",
+            "hidden"
+          ],
+          "description": "Since 1.14: the user may hide or show the column; `hidden`: it starts hidden."
         }
       }
     },

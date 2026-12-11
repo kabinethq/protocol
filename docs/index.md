@@ -117,7 +117,7 @@ resources and pages never touch the protocol directly.
   config's `authEndpoint` is `auth_endpoint`. A field's `readonly` (since 1.2 `editable: false`) and a menu item's
   `group` are gone. New in 1.14: the bootstrap's `headings: bar` (cards' titles as a strip, their actions at its
   right), a table block's `heading` (its own title, or `false` for none) and an action's `display.menu` (its button
-  in the `⋯` menu).
+  in the `⋯` menu), a table block's `per_page`, and a column's `toggleable` (`shown` or `hidden`: the user may hide it).
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the
