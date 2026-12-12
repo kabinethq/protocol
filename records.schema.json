@@ -55,6 +55,32 @@
             "additionalProperties": false
           }
         },
+        "links": {
+          "type": "object",
+          "description": "Since 1.16: a column's or entry's value as a link to a record the user may view, by its key: `record` of `resource`, opened as that resource opens its own at `opens`: its `view` page, its form (`edit`) or one of its `pages.record`. Absent when there is none.",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "resource",
+              "record",
+              "opens"
+            ],
+            "properties": {
+              "resource": {
+                "type": "string"
+              },
+              "record": {
+                "type": "string"
+              },
+              "opens": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
         "can": {
           "anyOf": [
             {
@@ -130,6 +156,9 @@
         },
         "urls": {
           "$ref": "#/$defs/RecordFields/properties/urls"
+        },
+        "links": {
+          "$ref": "#/$defs/RecordFields/properties/links"
         }
       },
       "additionalProperties": false

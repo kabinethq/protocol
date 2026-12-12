@@ -122,6 +122,9 @@ resources and pages never touch the protocol directly.
   `density`, `sticky`, `filters` and each of its flags may be absent, and then the theme's default applies, else the
   frontend's (`normal`, not sticky, filters in the bar, the Filters button with its label and count, chips on). The
   bootstrap's `headings` may say `plain` too; absent, the theme's default, else `plain`.
+- **A value may open a record.** Since 1.16 a row or a view record may carry `links`: by a column's or entry's key, the
+  `{ resource, record, opens }` its value opens, only for a record the user may view. A table's `opens` says where its
+  own rows go: `view` (when absent), `edit` or one of `pages.record`.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the
