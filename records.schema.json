@@ -81,6 +81,13 @@
             "additionalProperties": false
           }
         },
+        "form": {
+          "type": "array",
+          "description": "Since 1.17: this record's form, when its fields depend on the record: shown and edited by it instead of the resource's `form`. Written by the answers that carry the record's form values (show, create, update), and only for a resource with such fields.",
+          "items": {
+            "$ref": "fields.schema.json#/$defs/FormField"
+          }
+        },
         "can": {
           "anyOf": [
             {

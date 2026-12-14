@@ -6,7 +6,7 @@
   "$defs": {
     "FieldKey": {
       "title": "FieldKey",
-      "description": "A column of the model, or `relation.column`: a to-one related record's, in a table or an infolist; in a form (since 1.8), a has-one or morph-one related record's.",
+      "description": "A column of the model, or `relation.column`: a to-one related record's, in a table or an infolist; in a form (since 1.8), a has-one or morph-one related record's. `column->key`: a value inside a JSON column; its keys may hold a `/` (`images->image/jpeg`), in a URL too.",
       "type": "string",
       "minLength": 1
     },
@@ -771,7 +771,7 @@
     },
     "ImageUpload": {
       "title": "ImageUpload",
-      "description": "FileUpload for an image: the server accepts only PNG, JPEG, GIF or WebP bytes and serves it inline.",
+      "description": "FileUpload for an image: the server accepts only PNG, JPEG, GIF, WebP or (since 1.17) AVIF bytes, of a type `accept` names, and serves it inline.",
       "type": "object",
       "required": [
         "key",
@@ -1104,6 +1104,9 @@
           "$ref": "#/$defs/BooleanColumn"
         },
         {
+          "$ref": "#/$defs/ImageColumn"
+        },
+        {
           "$ref": "#/$defs/CustomColumn"
         }
       ]
@@ -1283,6 +1286,34 @@
         },
         "component": {
           "const": "BooleanColumn"
+        },
+        "props": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/ColumnProps"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ImageColumn": {
+      "title": "ImageColumn",
+      "description": "Since 1.17: the record's image, from `GET …/records/{id}/files/{key}`; the value is the file's name, null without one.",
+      "type": "object",
+      "required": [
+        "key",
+        "component",
+        "props"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/FieldKey"
+        },
+        "component": {
+          "const": "ImageColumn"
         },
         "props": {
           "type": "object",

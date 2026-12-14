@@ -125,6 +125,10 @@ resources and pages never touch the protocol directly.
 - **A value may open a record.** Since 1.16 a row or a view record may carry `links`: by a column's or entry's key, the
   `{ resource, record, opens }` its value opens, only for a record the user may view. A table's `opens` says where its
   own rows go: `view` (when absent), `edit` or one of `pages.record`.
+- **A record may have a form of its own.** Since 1.17 a record's answer may carry `form`: its fields, when they depend
+  on the record. The frontend edits the record by it instead of the resource's `form`; a new record has none.
+- **A list may show images.** Since 1.17 a table may have an `ImageColumn`: the value is the file's name, the image is
+  at `GET …/records/{id}/files/{key}`. An `ImageUpload` takes AVIF too, and refuses bytes of a type its `accept` doesn't name.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the
