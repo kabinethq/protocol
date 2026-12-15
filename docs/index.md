@@ -131,6 +131,9 @@ resources and pages never touch the protocol directly.
   at `GET …/records/{id}/files/{key}`. An `ImageUpload` takes AVIF too, and refuses bytes of a type its `accept` doesn't name.
 - **A rich editor may take pictures.** Since 1.18 a RichEditor's `attachments` says it does: a picture is uploaded
   at once to `POST …/fields/{field}/attachments` and the text holds the `url` it answers with. A NumberInput may have `max`.
+- **A page may hold a component of its own.** Since 1.18 a page's block may be a `component`: a frontend component the
+  app or a plugin registers, with `props`. It talks to the page's own endpoints, `GET` and `POST
+  /kabinet/pages/{page}/endpoints/{name}`, which answer only whoever may open the page.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the

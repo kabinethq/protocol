@@ -84,6 +84,9 @@
         },
         {
           "$ref": "#/$defs/MetricBlock"
+        },
+        {
+          "$ref": "#/$defs/ComponentBlock"
         }
       ]
     },
@@ -462,6 +465,28 @@
         }
       },
       "additionalProperties": false
+    },
+    "ComponentBlock": {
+      "title": "ComponentBlock",
+      "description": "Since 1.18. A frontend component the app or a plugin registers, by `vendor/Component`, given `props`; without it registered the panel shows nothing there. It talks to the page's own endpoints: `GET` and `POST /kabinet/pages/{page}/endpoints/{name}`.",
+      "type": "object",
+      "required": [
+        "type",
+        "component"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "component"
+        },
+        "component": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*/[A-Z][A-Za-z0-9]*$"
+        },
+        "props": {
+          "type": "object"
+        }
+      }
     }
   }
 }
