@@ -134,6 +134,8 @@ resources and pages never touch the protocol directly.
 - **A page may hold a component of its own.** Since 1.18 a page's block may be a `component`: a frontend component the
   app or a plugin registers, with `props`. It talks to the page's own endpoints, `GET` and `POST
   /kabinet/pages/{page}/endpoints/{name}`, which answer only whoever may open the page.
+- **Several lines and pairs.** Since 1.18 a TextInput's `rows` makes it a textarea of that many lines, and a
+  `KeyValueInput` edits pairs of a key and its text, its value a JSON object of strings.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the

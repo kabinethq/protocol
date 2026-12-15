@@ -108,6 +108,9 @@
           "$ref": "#/$defs/CheckboxList"
         },
         {
+          "$ref": "#/$defs/KeyValueInput"
+        },
+        {
           "$ref": "#/$defs/Password"
         },
         {
@@ -161,6 +164,11 @@
             "maxLength": {
               "type": "integer",
               "minimum": 1
+            },
+            "rows": {
+              "description": "Edited in a textarea of this many lines, its line breaks kept. Since 1.18.",
+              "type": "integer",
+              "minimum": 2
             }
           }
         }
@@ -634,6 +642,26 @@
           "required": [
             "options"
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "KeyValueInput": {
+      "title": "KeyValueInput",
+      "description": "Pairs of a key and its text: the value is a JSON object of strings, in the order entered. Keys are distinct and not blank. Since 1.18.",
+      "type": "object",
+      "required": ["key", "component"],
+      "properties": {
+        "key": { "$ref": "#/$defs/FieldKey" },
+        "component": { "const": "KeyValueInput" },
+        "props": {
+          "type": "object",
+          "allOf": [{ "$ref": "#/$defs/FormProps" }],
+          "unevaluatedProperties": false,
+          "properties": {
+            "key_label": { "type": "string", "description": "The keys' heading, when not \"Key\"." },
+            "value_label": { "type": "string", "description": "The values' heading, when not \"Value\"." }
+          }
         }
       },
       "additionalProperties": false
