@@ -235,6 +235,16 @@
             "raw": {
               "description": "The server keeps the HTML as given, unsanitized: the app's choice, for trusted authors. Never with `markup`. Since 1.4.",
               "const": true
+            },
+            "attachments": {
+              "description": "The editor takes pictures: each is uploaded at once (`POST …/fields/{field}/attachments`, as `file`) and the text holds the URL it answers with (`Attachment`). Checked as an ImageUpload's: `accept`, `max_size` in bytes. The markup keeps `img` with `src`, `alt`, `width` and `height`. Since 1.18.",
+              "type": "object",
+              "required": ["accept", "max_size"],
+              "properties": {
+                "accept": { "type": "array", "items": { "type": "string" } },
+                "max_size": { "type": "integer", "minimum": 1 }
+              },
+              "additionalProperties": false
             }
           },
           "not": {
@@ -353,6 +363,10 @@
           "unevaluatedProperties": false,
           "properties": {
             "min": {
+              "type": "number"
+            },
+            "max": {
+              "description": "Since 1.18.",
               "type": "number"
             }
           }

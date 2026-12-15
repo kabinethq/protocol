@@ -452,6 +452,16 @@
       },
       "additionalProperties": false
     },
+    "Attachment": {
+      "title": "Attachment",
+      "description": "`POST …/fields/{field}/attachments` (new record) or `POST …/records/{id}/fields/{field}/attachments`: a picture put into a rich editor with `attachments`, kept at once; `url` is where anyone reaches it. 422 on `file` when refused. Since 1.18.",
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
     "FormSync": {
       "title": "FormSync",
       "description": "`POST …/form/sync` (new record) or `POST …/records/{id}/form/sync`: the state of every field with `sync_on` the user sees, from the form's values. The same rules apply on save.",
