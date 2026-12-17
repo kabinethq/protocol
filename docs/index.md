@@ -136,6 +136,8 @@ resources and pages never touch the protocol directly.
   /kabinet/pages/{page}/endpoints/{name}`, which answer only whoever may open the page.
 - **Several lines and pairs.** Since 1.18 a TextInput's `rows` makes it a textarea of that many lines, and a
   `KeyValueInput` edits pairs of a key and its text, its value a JSON object of strings.
+- **A colour and a day.** Since 1.19 a `ColorInput` takes `#rrggbb`, and a `DateFilter` filters by one day (`filter[key]=YYYY-MM-DD`),
+  or with `week` by the week it falls in, sent as that week's Monday.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the

@@ -111,6 +111,9 @@
           "$ref": "#/$defs/KeyValueInput"
         },
         {
+          "$ref": "#/$defs/ColorInput"
+        },
+        {
           "$ref": "#/$defs/Password"
         },
         {
@@ -663,6 +666,18 @@
             "value_label": { "type": "string", "description": "The values' heading, when not \"Value\"." }
           }
         }
+      },
+      "additionalProperties": false
+    },
+    "ColorInput": {
+      "title": "ColorInput",
+      "description": "A colour, `#rrggbb` in lower case, picked in the browser's own picker. Since 1.19.",
+      "type": "object",
+      "required": ["key", "component"],
+      "properties": {
+        "key": { "$ref": "#/$defs/FieldKey" },
+        "component": { "const": "ColorInput" },
+        "props": { "type": "object", "allOf": [{ "$ref": "#/$defs/FormProps" }], "unevaluatedProperties": false }
       },
       "additionalProperties": false
     },
@@ -1457,6 +1472,9 @@
           "$ref": "#/$defs/DateRangeFilter"
         },
         {
+          "$ref": "#/$defs/DateFilter"
+        },
+        {
           "$ref": "#/$defs/TextFilter"
         }
       ]
@@ -1630,6 +1648,25 @@
             "timezone": {
               "$ref": "common.schema.json#/$defs/TimeZone"
             }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DateFilter": {
+      "title": "DateFilter",
+      "description": "`filter[key]=YYYY-MM-DD`: one day, picked in a calendar. With `week` the day stands for its week, Monday to Sunday: the client sends that Monday, and the server takes any day as its week's Monday. Since 1.19.",
+      "type": "object",
+      "required": ["key", "component", "props"],
+      "properties": {
+        "key": { "$ref": "#/$defs/FieldKey" },
+        "component": { "const": "DateFilter" },
+        "props": {
+          "type": "object",
+          "allOf": [{ "$ref": "#/$defs/FilterProps" }],
+          "unevaluatedProperties": false,
+          "properties": {
+            "week": { "const": true, "description": "The day picks its week; the value is the week's Monday." }
           }
         }
       },
