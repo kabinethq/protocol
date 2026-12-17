@@ -138,6 +138,8 @@ resources and pages never touch the protocol directly.
   `KeyValueInput` edits pairs of a key and its text, its value a JSON object of strings.
 - **A colour and a day.** Since 1.19 a `ColorInput` takes `#rrggbb`, and a `DateFilter` filters by one day (`filter[key]=YYYY-MM-DD`),
   or with `week` by the week it falls in, sent as that week's Monday.
+- **Channels of the app's own.** Since 1.20 the realtime connection is the page's, not the notifications':
+  a frontend may listen on other channels too, each authorized at the same `auth_endpoint`; see [Realtime](#realtime).
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the
@@ -220,6 +222,10 @@ client polls in any case: a push only makes the list fresh sooner.
 - `auth_endpoint` (same origin, session and CSRF) answers as the transport expects: for Pusher, the private
   channel's signature `{ auth }` for `socket_id` and `channel_name`; for Centrifugo, a connection token `{ token }`
   (a JWT whose `sub` is the user's key).
+- Other channels (since 1.20) share the one connection. A channel has a logical name (`orders.42`); Pusher subscribes
+  to `private-orders.42`, Centrifugo to `orders.42`. The backend decides who may join each, at `auth_endpoint`:
+  Pusher's signature as above, and for Centrifugo `{ "channel": "orders.42" }` in the body answers a subscription
+  token `{ token }` (a JWT with `sub`, `channel` and `exp`), or 403.
 - An event carries one notification. Pusher sends it as the event's data; Centrifugo has no event names, so the
   publication is the notification with the name in `event`.
 

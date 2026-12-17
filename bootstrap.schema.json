@@ -322,7 +322,7 @@
     },
     "PusherRealtime": {
       "title": "PusherRealtime",
-      "description": "A Pusher-protocol server (Reverb, Soketi, Pusher). `channel` is the user's private channel `private-kabinet.users.{id}`; `auth_endpoint` signs a subscription to it.",
+      "description": "A Pusher-protocol server (Reverb, Soketi, Pusher). `channel` is the user's private channel `private-kabinet.users.{id}`; `auth_endpoint` signs a subscription to it, or to another private channel the backend allows (since 1.20).",
       "type": "object",
       "required": [
         "transport",
@@ -375,7 +375,7 @@
     },
     "CentrifugoRealtime": {
       "title": "CentrifugoRealtime",
-      "description": "A Centrifugo server. `url`: its WebSocket endpoint; `auth_endpoint` gives a connection token; `channel` is the user-limited channel `kabinet.users#{id}`, which Centrifugo lets only that user join.",
+      "description": "A Centrifugo server. `url`: its WebSocket endpoint; `auth_endpoint` gives a connection token, and with `{\"channel\": …}` in the body a token to join another channel (since 1.20); `channel` is the user-limited channel `kabinet.users#{id}`, which Centrifugo lets only that user join.",
       "type": "object",
       "required": [
         "transport",
