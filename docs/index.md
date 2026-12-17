@@ -140,6 +140,7 @@ resources and pages never touch the protocol directly.
   or with `week` by the week it falls in, sent as that week's Monday.
 - **Channels of the app's own.** Since 1.20 the realtime connection is the page's, not the notifications':
   a frontend may listen on other channels too, each authorized at the same `auth_endpoint`; see [Realtime](#realtime).
+  `transport` is a name, not a closed list: a frontend uses the client registered under it.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the
@@ -217,6 +218,9 @@ client polls in any case: a push only makes the list fresh sooner.
   "channel": "kabinet.users#42", "event": "notification.created" }
 ```
 
+- `transport` is a name: the frontend uses the client registered under it. `pusher` and `centrifugo` are described
+  below; any other (since 1.20) carries `auth_endpoint`, `channel` and `event`, and whatever else its client reads.
+  A frontend with no client of that name only polls.
 - Channels are `kabinet.<what>.<id>`; a transport adds only what it requires: Pusher `private-` in front,
   Centrifugo `#` before the id (a user-limited channel: Centrifugo itself admits only that user).
 - `auth_endpoint` (same origin, session and CSRF) answers as the transport expects: for Pusher, the private

@@ -313,6 +313,9 @@
               "$ref": "#/$defs/CentrifugoRealtime"
             },
             {
+              "$ref": "#/$defs/OtherRealtime"
+            },
+            {
               "type": "null"
             }
           ]
@@ -407,6 +410,43 @@
         }
       },
       "additionalProperties": false
+    },
+    "OtherRealtime": {
+      "title": "OtherRealtime",
+      "description": "Any other transport (since 1.20): the frontend connects through the client registered under `transport`, and the other fields are that client's. A frontend with no such client only polls.",
+      "type": "object",
+      "required": [
+        "transport",
+        "auth_endpoint",
+        "channel",
+        "event"
+      ],
+      "properties": {
+        "transport": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "enum": [
+              "pusher",
+              "centrifugo"
+            ]
+          }
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event": {
+          "type": "string",
+          "minLength": 1
+        },
+        "auth_endpoint": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "Where the signed-in user gets the transport's authorization (same origin, session and CSRF)."
+        }
+      },
+      "additionalProperties": true
     }
   }
 }
