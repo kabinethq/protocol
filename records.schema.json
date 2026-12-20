@@ -346,6 +346,12 @@
         },
         "summaries": {
           "$ref": "#/$defs/Summaries"
+        },
+        "chips": {
+          "description": "Since 1.22. The server's words for active filters' chips, by filter key (a saved query's name for its key); a filter without them is worded by the client.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string" }
         }
       },
       "additionalProperties": false

@@ -154,7 +154,8 @@ resources and pages never touch the protocol directly.
   (`ActionForm`), checked as a run is, and that form replaces the action's `form`. A record's `can.labels` words
   actions by the record (`Resume` for a paused letter's `send`), in place of their `label`.
 - **A filter may name a plugin's component.** Since 1.22 a filter's `component` may be one the client registers
-  (`acme/Query`), as a field's may: it edits the filter's one text value; a client without it shows a text box.
+  (`acme/Query`), as a field's may: it edits the filter's one text value; a client without it shows a text box. A list's
+  `chips` word active filters' chips by the server (a saved query's name for its key).
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the
