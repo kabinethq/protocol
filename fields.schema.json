@@ -58,6 +58,11 @@
             "minLength": 1
           }
         },
+        "tab": {
+          "description": "Since 1.23: the tab of the form it shows on. Fields with a tab show in tabs, in the order their tabs first come; a field without one shows above the tabs. A save that fails switches to the first tab with an error and marks every tab that has one.",
+          "type": "string",
+          "minLength": 1
+        },
         "sync_on": {
           "description": "Record forms (33): fields whose change makes the client ask the server for this field's state (`…/form/sync`). Shown whole to whoever sees the field, even if it names a field hidden from them.",
           "type": "array",
@@ -167,6 +172,10 @@
           ],
           "unevaluatedProperties": false,
           "properties": {
+            "show_count": {
+              "description": "Since 1.23: the editor shows how many characters the value has (with `maxLength`: of how many).",
+              "const": true
+            },
             "minLength": {
               "type": "integer",
               "minimum": 1
@@ -209,6 +218,10 @@
           ],
           "unevaluatedProperties": false,
           "properties": {
+            "show_count": {
+              "description": "Since 1.23: the editor shows how many characters the value has (with `maxLength`: of how many).",
+              "const": true
+            },
             "maxLength": {
               "type": "integer",
               "minimum": 1
@@ -243,6 +256,10 @@
           ],
           "unevaluatedProperties": false,
           "properties": {
+            "show_count": {
+              "description": "Since 1.23: the editor shows how many characters the value has (with `maxLength`: of how many).",
+              "const": true
+            },
             "maxLength": {
               "type": "integer",
               "minimum": 1
@@ -875,6 +892,10 @@
             "max_size"
           ],
           "properties": {
+            "from_media": {
+              "description": "Since 1.23: the field also takes a file the panel's file picker (a plugin's) gives, saved as `{ url }`: the picked file's URL, which must be on the field's disk. Such a file is shared: the field never deletes it.",
+              "const": true
+            },
             "accept": {
               "type": "array",
               "minItems": 1,
@@ -922,6 +943,10 @@
             "max_size"
           ],
           "properties": {
+            "from_media": {
+              "description": "Since 1.23: the field also takes a file the panel's file picker (a plugin's) gives, saved as `{ url }`: the picked file's URL, which must be on the field's disk. Such a file is shared: the field never deletes it.",
+              "const": true
+            },
             "accept": {
               "type": "array",
               "minItems": 1,
@@ -1069,7 +1094,7 @@
     },
     "RowField": {
       "title": "RowField",
-      "description": "A field of a Repeater's row: a plain value, without options from the server, files, rows of its own, or form rules (`visible_when`, `depends_on`, `sync_on`).",
+      "description": "A field of a Repeater's row: a plain value, without options from the server, files, rows of its own, or form rules (`visible_when`, `depends_on`, `sync_on`). A RichEditor since 1.23.",
       "type": "object",
       "required": [
         "component"
@@ -1082,6 +1107,9 @@
             },
             {
               "$ref": "#/$defs/MarkdownEditor"
+            },
+            {
+              "$ref": "#/$defs/RichEditor"
             },
             {
               "$ref": "#/$defs/NumberInput"
