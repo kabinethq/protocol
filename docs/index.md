@@ -157,7 +157,7 @@ resources and pages never touch the protocol directly.
   (`acme/Query`), as a field's may: it edits the filter's one text value; a client without it shows a text box. A list's
   `chips` word active filters' chips by the server (a saved query's name for its key).
 - **An action can fill the form.** Since 1.23 a standalone action with `fills` shows in the record form, not the table. The
-  client sends the form's unsaved values as `values`; the answer's `fill` effect, or a queued run's `values` once completed,
+  client sends the form's unsaved values as `values`, and an edit form its record's id as `record`; the answer's `fill` effect, or a queued run's `values` once completed,
   goes into the form. Nothing is saved.
 - **One endpoint takes files.** Since 1.23 every file goes to `POST /kabinet/uploads` (multipart: `file` plus
   `resource`/`page`, `record`, `action`, `field` naming what it is for), checked as the save or run would be and bound
