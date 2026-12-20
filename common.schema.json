@@ -193,6 +193,11 @@
         "message": {
           "type": "string",
           "minLength": 1
+        },
+        "code": {
+          "description": "A reason the client acts on, whatever language `message` is in (since 1.23): `stale`, a 409 for a command whose `version` is no longer the record's.",
+          "type": "string",
+          "enum": ["stale"]
         }
       },
       "additionalProperties": false
