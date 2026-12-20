@@ -151,7 +151,8 @@ resources and pages never touch the protocol directly.
   document in a sandbox that runs no script.
 - **A record action's form may depend on the record.** Since 1.22 an action with `for_record` has its form read per
   record before it opens: `GET /kabinet/resources/{r}/records/{id}/actions/{action}` answers `{ form? }`
-  (`ActionForm`), checked as a run is, and that form replaces the action's `form`.
+  (`ActionForm`), checked as a run is, and that form replaces the action's `form`. A record's `can.labels` words
+  actions by the record (`Resume` for a paused letter's `send`), in place of their `label`.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the

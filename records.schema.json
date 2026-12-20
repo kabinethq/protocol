@@ -247,6 +247,15 @@
             "minLength": 1
           },
           "description": "The record actions (`target: record`) this user may run on this record now, by name. Written when the resource has record actions; the client hides the others, and running one not listed is refused (403)."
+        },
+        "labels": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Since 1.22. Labels of record actions in `actions` that word themselves by this record, by name, such as `Resume` for a paused letter's `send`: the client shows them instead of the action's `label`."
         }
       },
       "additionalProperties": false
