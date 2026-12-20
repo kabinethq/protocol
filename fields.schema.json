@@ -272,7 +272,7 @@
               "const": true
             },
             "attachments": {
-              "description": "The editor takes pictures: each is uploaded at once (`POST …/fields/{field}/attachments`, as `file`) and the text holds the URL it answers with (`Attachment`). Checked as an ImageUpload's: `accept`, `max_size` in bytes. The markup keeps `img` with `src`, `alt`, `width` and `height`. Since 1.18.",
+              "description": "The editor takes pictures: each is uploaded at once (`POST /kabinet/uploads`, as for a FileUpload; before 1.23 `POST …/fields/{field}/attachments`) and the text holds the URL it answers with (`Attachment`). Checked as an ImageUpload's: `accept`, `max_size` in bytes. The markup keeps `img` with `src`, `alt`, `width` and `height`. Since 1.18.",
               "type": "object",
               "required": ["accept", "max_size"],
               "properties": {
@@ -827,7 +827,7 @@
     },
     "FileInput": {
       "title": "FileInput",
-      "description": "Sent as a multipart part named after the field.",
+      "description": "An action's file: uploaded first (`POST /kabinet/uploads` with `resource` or `page`, `action` and `field`), then sent as `{ upload }`; the handler gets its path. Since 1.23; before, a multipart part named after the field.",
       "type": "object",
       "required": [
         "key",
@@ -865,7 +865,7 @@
     },
     "FileUpload": {
       "title": "FileUpload",
-      "description": "A record's file: uploaded first (`POST …/fields/{field}/uploads`), then saved as `{ upload }`; `null` removes it. The record's value is the file name.",
+      "description": "A record's file: uploaded first (`POST /kabinet/uploads` with `resource`, `record` for an existing one, and `field`), then saved as `{ upload }`; `null` removes it. The record's value is the file name.",
       "type": "object",
       "required": [
         "key",

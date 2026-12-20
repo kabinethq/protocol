@@ -114,7 +114,7 @@
     },
     "InputValue": {
       "title": "InputValue",
-      "description": "1.23: a value a form sends: any FieldValue, or for a FileUpload the upload it made (`{ upload }`) or, with `from_media`, a file picked on its disk (`{ url }`).",
+      "description": "1.23: a value a form or an action sends: any FieldValue, or for a FileUpload or a FileInput the upload it made (`{ upload }`, `POST /kabinet/uploads`) or, for a FileUpload with `from_media`, a file picked on its disk (`{ url }`).",
       "anyOf": [
         {
           "$ref": "#/$defs/FieldValue"
