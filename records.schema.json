@@ -215,7 +215,10 @@
       ],
       "properties": {
         "values": {
-          "$ref": "#/$defs/Values"
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/InputValue"
+          }
         },
         "version": {
           "type": "string",

@@ -61,9 +61,14 @@
         "pages": {
           "$ref": "#/$defs/ResourcePages"
         },
-        "audit": {
-          "description": "34: the resource is audited — `GET …/records/{id}/audit` gives a record's history. Written only when true.",
-          "const": true
+        "extensions": {
+          "description": "1.23: what plugins add (`extendSchema`), by key, apart from the panel's own keys; written only when there is any. `audit: true` (34): the resource is audited — `GET …/records/{id}/audit` gives a record's history.",
+          "type": "object",
+          "properties": {
+            "audit": {
+              "const": true
+            }
+          }
         },
         "open": {
           "$ref": "#/$defs/Open"

@@ -11,7 +11,7 @@
     },
     "Key": {
       "title": "Key",
-      "description": "A record key: an opaque string (an integer, a UUID…); only the backend knows what it means.",
+      "description": "A record key: an opaque string (an integer, a UUID…); only the backend knows what it means. It travels in URL paths, so it holds no `/` and isn't `create`.",
       "type": "string",
       "minLength": 1
     },
@@ -83,9 +83,17 @@
       },
       "additionalProperties": false
     },
+    "Pairs": {
+      "title": "Pairs",
+      "description": "1.23: a KeyValueInput's value: text by key. Empty when it has none.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
     "FieldValue": {
       "title": "FieldValue",
-      "description": "A record's value: a Scalar, a CheckboxList's ticked values, a Repeater's Rows, or a MorphToSelect's type and key.",
+      "description": "A record's value: a Scalar, a CheckboxList's ticked values, a Repeater's Rows, a MorphToSelect's type and key, or a KeyValueInput's Pairs.",
       "anyOf": [
         {
           "$ref": "#/$defs/Scalar"
@@ -98,6 +106,44 @@
         },
         {
           "$ref": "#/$defs/Morphed"
+        },
+        {
+          "$ref": "#/$defs/Pairs"
+        }
+      ]
+    },
+    "InputValue": {
+      "title": "InputValue",
+      "description": "1.23: a value a form sends: any FieldValue, or for a FileUpload the upload it made (`{ upload }`) or, with `from_media`, a file picked on its disk (`{ url }`).",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FieldValue"
+        },
+        {
+          "type": "object",
+          "required": [
+            "upload"
+          ],
+          "properties": {
+            "upload": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
         }
       ]
     },
