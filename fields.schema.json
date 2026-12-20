@@ -1522,9 +1522,6 @@
       "required": [
         "component"
       ],
-      "discriminator": {
-        "propertyName": "component"
-      },
       "oneOf": [
         {
           "$ref": "#/$defs/BooleanFilter"
@@ -1543,8 +1540,23 @@
         },
         {
           "$ref": "#/$defs/TextFilter"
+        },
+        {
+          "$ref": "#/$defs/CustomFilter"
         }
       ]
+    },
+    "CustomFilter": {
+      "title": "CustomFilter",
+      "description": "Since 1.22. A filter edited by a component of the app's frontend, named `vendor/Component`: `filter[key]=text`, one string the component sets. A client without it shows a text box.",
+      "type": "object",
+      "required": ["key", "component"],
+      "properties": {
+        "key": { "$ref": "#/$defs/FieldKey" },
+        "component": { "type": "string", "pattern": "^[a-z][a-z0-9-]*/[A-Z][A-Za-z0-9]*$" },
+        "props": { "type": "object", "allOf": [{ "$ref": "#/$defs/FilterProps" }], "additionalProperties": true }
+      },
+      "additionalProperties": false
     },
     "TextFilter": {
       "title": "TextFilter",
