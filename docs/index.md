@@ -149,6 +149,9 @@ resources and pages never touch the protocol directly.
   (`{ label, url }`, shown after the value; `url` is then optional) and `viber:` addresses; a field's `hint`
   (`{ title, html }`) opens that HTML in a dialog; and a `modal` effect's `Html` component shows `html` as a whole
   document in a sandbox that runs no script.
+- **A record action's form may depend on the record.** Since 1.22 an action with `for_record` has its form read per
+  record before it opens: `GET /kabinet/resources/{r}/records/{id}/actions/{action}` answers `{ form? }`
+  (`ActionForm`), checked as a run is, and that form replaces the action's `form`.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the

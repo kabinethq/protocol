@@ -211,6 +211,10 @@
         "queued": {
           "const": true
         },
+        "for_record": {
+          "const": true,
+          "description": "Since 1.22. A record action whose form depends on the record: before opening it the client reads the record's form (`GET /kabinet/resources/{r}/records/{id}/actions/{action}`, `ActionForm`), which replaces `form`. `form` is the fields every record has, if any."
+        },
         "form": {
           "type": "array",
           "minItems": 1,

@@ -432,6 +432,21 @@
         }
       },
       "additionalProperties": false
+    },
+    "ActionForm": {
+      "title": "ActionForm",
+      "description": "Since 1.22. `GET /kabinet/resources/{r}/records/{id}/actions/{action}`: the form of a record action with `for_record`, for that record, checked as running it is (`403` when the user may not run it on the record, `404` when it isn't found or the action isn't a record action). No `form`: the action has no fields for this record.",
+      "type": "object",
+      "properties": {
+        "form": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "fields.schema.json#/$defs/FormField"
+          }
+        }
+      },
+      "additionalProperties": false
     }
   }
 }
