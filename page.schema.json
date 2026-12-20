@@ -272,6 +272,14 @@
             "foreign_key": {
               "type": "string",
               "minLength": 1
+            },
+            "pivot": {
+              "type": "array",
+              "description": "Since 1.21: a `many_to_many` relation's link fields, the links' own values (a pivot table's columns), those this user sees. Asked when attaching (`LinkInput.values`), shown after the table's columns from each row's `pivot`, and edited per row (`PATCH …/relations/{relation}/links/{related}`, `LinkValuesInput`) by a user who may update the page record. Absent when the links have none.",
+              "minItems": 1,
+              "items": {
+                "$ref": "fields.schema.json#/$defs/FormField"
+              }
             }
           },
           "additionalProperties": false

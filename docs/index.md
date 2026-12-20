@@ -141,6 +141,14 @@ resources and pages never touch the protocol directly.
 - **Channels of the app's own.** Since 1.20 the realtime connection is the page's, not the notifications':
   a frontend may listen on other channels too, each authorized at the same `auth_endpoint`; see [Realtime](#realtime).
   `transport` is a name, not a closed list: a frontend uses the client registered under it.
+- **Dates may be limited.** Since 1.21 a `DatePicker`'s and a `DateTimePicker`'s `props.min_date` and `max_date` bound
+  the days it takes, both included: a `Day`, `"today"`, or `{ "field": key }`, the day another field of the form holds;
+  `disabled_weekdays` lists days of the week it never takes (0 Sunday … 6 Saturday). Days are the user's as the picker
+  shows them; the server rejects a value past a limit.
+- **Links after a value, a field's "?" and an HTML dialog.** Since 1.21 a value's `urls` entry may carry `links`
+  (`{ label, url }`, shown after the value; `url` is then optional) and `viber:` addresses; a field's `hint`
+  (`{ title, html }`) opens that HTML in a dialog; and a `modal` effect's `Html` component shows `html` as a whole
+  document in a sandbox that runs no script.
 - **Rich text is cleaned by the server.** A RichEditor's HTML keeps only its markup, on save and when sent; see
   [Rich text](#rich-text).
 - **Flags are written only as `true`.** An optional flag that is off is simply absent. A table's `ui` is the
@@ -226,6 +234,10 @@ client polls in any case: a push only makes the list fresh sooner.
 - `auth_endpoint` (same origin, session and CSRF) answers as the transport expects: for Pusher, the private
   channel's signature `{ auth }` for `socket_id` and `channel_name`; for Centrifugo, a connection token `{ token }`
   (a JWT whose `sub` is the user's key).
+- **A link may hold values.** Since 1.21 a `many_to_many` relation's `pivot` lists its links' own fields (a pivot
+  table's columns, form fields): attach sends them as `values` next to `ids`, each list row carries its link's
+  `pivot` values, and `PATCH …/records/{id}/relations/{relation}/links/{related}` (`{ values }`, `204`) changes one
+  link's. Both check every field as an action form does and need `update` on the record.
 - Other channels (since 1.20) share the one connection. A channel has a logical name (`orders.42`); Pusher subscribes
   to `private-orders.42`, Centrifugo to `orders.42`. The backend decides who may join each, at `auth_endpoint`:
   Pusher's signature as above, and for Centrifugo `{ "channel": "orders.42" }` in the body answers a subscription

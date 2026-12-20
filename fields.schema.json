@@ -26,6 +26,13 @@
           "type": "string",
           "minLength": 1
         },
+        "hint": {
+          "description": "Since 1.21: a \"?\" by the field that opens `title` with `html`, a whole HTML document shown apart from the panel (a sandbox that runs no script).",
+          "type": "object",
+          "required": ["title", "html"],
+          "properties": { "title": { "type": "string" }, "html": { "type": "string" } },
+          "additionalProperties": false
+        },
         "required": {
           "const": true
         },
@@ -408,7 +415,26 @@
               "$ref": "#/$defs/FormProps"
             }
           ],
-          "unevaluatedProperties": false
+          "unevaluatedProperties": false,
+          "properties": {
+            "min_date": {
+              "$ref": "#/$defs/DateLimit"
+            },
+            "max_date": {
+              "$ref": "#/$defs/DateLimit"
+            },
+            "disabled_weekdays": {
+              "description": "Since 1.21: the days of the week it takes no day on, 0 (Sunday) to 6 (Saturday), as JavaScript's `getDay`.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6
+              }
+            }
+          }
         }
       },
       "additionalProperties": false
@@ -440,11 +466,52 @@
           "properties": {
             "timezone": {
               "$ref": "common.schema.json#/$defs/TimeZone"
+            },
+            "min_date": {
+              "$ref": "#/$defs/DateLimit"
+            },
+            "max_date": {
+              "$ref": "#/$defs/DateLimit"
+            },
+            "disabled_weekdays": {
+              "description": "Since 1.21: the days of the week it takes no day on, 0 (Sunday) to 6 (Saturday), as JavaScript's `getDay`.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6
+              }
             }
           }
         }
       },
       "additionalProperties": false
+    },
+    "DateLimit": {
+      "title": "DateLimit",
+      "description": "Since 1.21: a date field's first (`min_date`) or last (`max_date`) day, both included: a `Day`, `\"today\"`, or `{ \"field\": key }`, the day another field of the form holds (no limit while it holds none). Days are the user's as the picker shows them: a moment's in the field's `timezone`, else the panel's, else the user's own; so is today. The server rejects a value past it.",
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/Day"
+        },
+        {
+          "const": "today"
+        },
+        {
+          "type": "object",
+          "required": [
+            "field"
+          ],
+          "properties": {
+            "field": {
+              "$ref": "#/$defs/FieldKey"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
     },
     "Select": {
       "title": "Select",

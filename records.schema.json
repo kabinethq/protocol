@@ -35,24 +35,56 @@
         },
         "urls": {
           "type": "object",
-          "description": "Since 1.10: a column's or entry's value as a link, by its key: an `http(s)`, `mailto:` or `tel:` address or one on this site (`/…`), in a new tab with `new_tab`. Absent when there is none.",
+          "description": "Since 1.10: a column's or entry's value as a link, by its key: an `http(s)`, `mailto:`, `tel:` or (since 1.21) `viber:` address or one on this site (`/…`), in a new tab with `new_tab`. Since 1.21 `links` are links shown after the value, each with its label, opened as `new_tab` says; `url` is then optional. Absent when there is none.",
           "minProperties": 1,
           "additionalProperties": {
             "type": "object",
             "required": [
-              "url",
               "new_tab"
             ],
             "properties": {
               "url": {
                 "type": "string",
-                "pattern": "^([Hh][Tt][Tt][Pp][Ss]?://|[Mm][Aa][Ii][Ll][Tt][Oo]:|[Tt][Ee][Ll]:|/(?!/))"
+                "pattern": "^([Hh][Tt][Tt][Pp][Ss]?://|[Mm][Aa][Ii][Ll][Tt][Oo]:|[Tt][Ee][Ll]:|[Vv][Ii][Bb][Ee][Rr]:|/(?!/))"
               },
               "new_tab": {
                 "type": "boolean"
+              },
+              "links": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "url"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string",
+                      "pattern": "^([Hh][Tt][Tt][Pp][Ss]?://|[Mm][Aa][Ii][Ll][Tt][Oo]:|[Tt][Ee][Ll]:|[Vv][Ii][Bb][Ee][Rr]:|/(?!/))"
+                    }
+                  },
+                  "additionalProperties": false
+                }
               }
             },
-            "additionalProperties": false
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "url"
+                ]
+              },
+              {
+                "required": [
+                  "links"
+                ]
+              }
+            ]
           }
         },
         "links": {
@@ -80,6 +112,10 @@
             },
             "additionalProperties": false
           }
+        },
+        "pivot": {
+          "description": "Since 1.21: a list row of a relation manager whose links have fields (`relation.pivot`): this record's link values, by field key.",
+          "$ref": "#/$defs/Values"
         },
         "form": {
           "type": "array",
@@ -365,6 +401,24 @@
           "items": {
             "$ref": "common.schema.json#/$defs/Key"
           }
+        },
+        "values": {
+          "description": "Since 1.21, attach only: the new links' values when the relation's links have fields (`relation.pivot`), checked as an action form's values; errors are keyed by field.",
+          "$ref": "#/$defs/Values"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LinkValuesInput": {
+      "title": "LinkValuesInput",
+      "description": "Since 1.21. `PATCH /kabinet/resources/{r}/records/{id}/relations/{relation}/links/{related}`: the values of the record's link to `related` in a relation whose links have fields (`relation.pivot`), every field's, checked as an action form's values. `204`; errors are keyed by field; `404` when `related` isn't linked or the links have no fields.",
+      "type": "object",
+      "required": [
+        "values"
+      ],
+      "properties": {
+        "values": {
+          "$ref": "#/$defs/Values"
         }
       },
       "additionalProperties": false
@@ -456,9 +510,14 @@
       "title": "Attachment",
       "description": "`POST …/fields/{field}/attachments` (new record) or `POST …/records/{id}/fields/{field}/attachments`: a picture put into a rich editor with `attachments`, kept at once; `url` is where anyone reaches it. 422 on `file` when refused. Since 1.18.",
       "type": "object",
-      "required": ["url"],
+      "required": [
+        "url"
+      ],
       "properties": {
-        "url": { "type": "string", "minLength": 1 }
+        "url": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "additionalProperties": false
     },
