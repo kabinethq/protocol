@@ -6,7 +6,7 @@
   "$defs": {
     "Effect": {
       "title": "Effect",
-      "description": "What the client does after an action: say something, open a record, download a file, tell custom components, show a component in a dialog, go to a URL, or leave a record that is gone.",
+      "description": "What the client does after an action: say something, open a record, download a file, tell custom components, show a component in a dialog, go to a URL, fill the record form that ran it, or leave a record that is gone.",
       "type": "object",
       "required": [
         "type"
@@ -32,6 +32,9 @@
         },
         {
           "$ref": "#/$defs/UrlEffect"
+        },
+        {
+          "$ref": "#/$defs/FillEffect"
         }
       ]
     },
@@ -223,7 +226,7 @@
     },
     "Run": {
       "title": "Run",
-      "description": "A queued action's run: its bulk report so far. `file`: what it produced (an export), once completed.",
+      "description": "A queued action's run: its bulk report so far. `file`: what it produced (an export), once completed. `values`: a form action's values for the form (since 1.23), once completed.",
       "type": "object",
       "required": [
         "id",
@@ -280,6 +283,9 @@
             }
           },
           "additionalProperties": false
+        },
+        "values": {
+          "type": "object"
         }
       },
       "additionalProperties": false,
@@ -364,6 +370,24 @@
           "minLength": 1
         },
         "props": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "FillEffect": {
+      "title": "FillEffect",
+      "description": "Since 1.23: the answer of a form action (`fills`): the client puts `values` into the record form that ran it, saving nothing.",
+      "type": "object",
+      "required": [
+        "type",
+        "values"
+      ],
+      "properties": {
+        "type": {
+          "const": "fill"
+        },
+        "values": {
           "type": "object"
         }
       },

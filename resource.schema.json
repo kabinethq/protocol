@@ -216,6 +216,10 @@
         "queued": {
           "const": true
         },
+        "fills": {
+          "const": true,
+          "description": "Since 1.23. A standalone action shown in the record form (new or edited), not the table: the client sends the form's unsaved values as `values` and puts the answer's `fill` effect, or a queued run's `values` once completed, into the form."
+        },
         "for_record": {
           "const": true,
           "description": "Since 1.22. A record action whose form depends on the record: before opening it the client reads the record's form (`GET /kabinet/resources/{r}/records/{id}/actions/{action}`, `ActionForm`), which replaces `form`. `form` is the fields every record has, if any."
